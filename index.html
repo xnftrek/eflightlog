@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFlightLog: pilot logbook, limits and pay</title>
+<meta name="description" content="For airline pilots: your roster, flight log and payslips together on your own device. Next paycheck, flight and duty limits, and a logbook you can sign.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6853069619">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #14181f; --soft: #5b6472; --paper: #f6f4ef; --card: #ffffff; --line: #e2ded4;
+    --blue: #3f6cab; --sky: #4f7fc0; --deep: #2c4a7c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #eceae4; --soft: #9aa3b0; --paper: #101318; --card: #181c23; --line: #2a303a; --blue: #8fb4e8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--blue); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+
+  .hero { background: linear-gradient(160deg, var(--sky), var(--deep)); color: #fff; padding: 3.25rem 1.25rem 3rem; text-align: center; }
+  .hero img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .hero h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; margin: 1.1rem 0 0.35rem; }
+  .hero .sub { font-size: 1.2rem; margin: 0; opacity: 0.92; }
+  .hero .lede { max-width: 34rem; margin: 1.1rem auto 0; opacity: 0.92; }
+  .get { display: inline-block; margin-top: 1.6rem; padding: 0.8rem 1.5rem; border-radius: 999px; background: #fff; color: var(--deep); font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  .get:hover { background: #eef3fb; }
+  .get:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .hero .where { margin: 0.8rem 0 0; font-size: 0.9rem; opacity: 0.8; }
+
+  .shots { display: flex; gap: 1rem; overflow-x: auto; padding: 2rem 1.25rem 1.25rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shots::before, .shots::after { content: ""; flex: 1 0 0; }
+  .shots figure { flex: none; margin: 0; width: 230px; scroll-snap-align: center; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(20,30,50,.16); }
+  .shots figcaption { text-align: center; color: var(--soft); font-size: 0.9rem; margin-top: 0.6rem; }
+
+  main { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+  h2 { font: 600 0.8rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); margin: 2.5rem 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem 1.25rem; }
+  .card h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--soft); }
+  .plain p { margin: 0.6rem 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  footer { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95rem; }
+  footer p { margin: 0.3rem 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/icon.png" alt="EFlightLog app icon" width="112" height="112">
+  <h1>EFlightLog</h1>
+  <p class="sub">Pilot logbook, limits and pay</p>
+  <p class="lede">For airline pilots. Your roster, your flight log and your payslips, together on your own device.</p>
+  <a class="get" href="https://apps.apple.com/app/id6853069619">Get it on the App Store</a>
+  <p class="where">iPhone and iPad. Free.</p>
+</header>
+
+<div class="shots" aria-label="Screens from the app, with sample data">
+  <figure><img src="img/1-main.jpg" alt="Main screen: flight and duty limits, flight log totals and the next paycheck" width="519" height="1130"><figcaption>Everything on one screen</figcaption></figure>
+  <figure><img src="img/2-limits.jpg" alt="Coming duties, each with its latest off-blocks time" width="519" height="1130" loading="lazy"><figcaption>Latest off blocks, duty by duty</figcaption></figure>
+  <figure><img src="img/3-paycheck.jpg" alt="Paycheck estimate, line by line, down to the net amount" width="519" height="1130" loading="lazy"><figcaption>Next paycheck, line by line</figcaption></figure>
+  <figure><img src="img/4-counters.jpg" alt="Days off, standby days and planned block hours against their limits" width="519" height="1130" loading="lazy"><figcaption>Days off and counts</figcaption></figure>
+</div>
+
+<main>
+  <h2>What it does</h2>
+  <div class="grid">
+    <section class="card"><h3>Next paycheck</h3><p>An estimate of your next slip before it arrives, line by line, from what you flew and what is planned.</p></section>
+    <section class="card"><h3>Flight and duty limits</h3><p>How close you are to each limit now, and where the planned roster takes you. For each coming duty, the latest time you can go off blocks.</p></section>
+    <section class="card"><h3>A logbook you can sign</h3><p>Your flight log as a paged logbook in PDF. Sign the pages with your Chave Móvel Digital in the gov.pt app and share them back: EFlightLog keeps the signed copy and tells you if a signed page changes later.</p></section>
+    <section class="card"><h3>Alarms and warnings</h3><p>Wake-up and leave-now alarms set from your roster, and a warning before a duty that runs close to a limit. Off until you turn them on.</p></section>
+    <section class="card"><h3>Days off and counts</h3><p>Days off, standbys and planned block hours for the month, each against its minimum or maximum.</p></section>
+    <section class="card"><h3>Yours alone</h3><p>No account, no server, no analytics. Everything stays on your device unless you back it up to your own iCloud or to a file.</p></section>
+  </div>
+
+  <h2>Getting started</h2>
+  <div class="card plain">
+    <p style="margin-top:0">Import a payslip (PDF), your roster (the .ics file, or straight from the Calendar) and your flight log export, all from the Data card on the main screen.</p>
+    <p>To look around first, tap <strong>Load sample data</strong>. The screens above were taken that way: every figure in them is invented.</p>
+    <p>The paycheck is an estimate. Compare a month you have already been paid with its payslip before relying on it.</p>
+  </div>
+
+  <h2>Links</h2>
+  <ul class="links">
+    <li><a href="https://apps.apple.com/app/id6853069619">App Store</a></li>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="mailto:xnftrek@gmail.com">xnftrek@gmail.com</a></li>
+    <li><a href="https://xnftrek.com/">More from xNFTrek</a></li>
+  </ul>
+
+  <footer>
+    <p>EFlightLog is an independent app. It is not made or endorsed by any airline.</p>
+    <p>Made by <a href="https://xnftrek.com/">xNFTrek</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
